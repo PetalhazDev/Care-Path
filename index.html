@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePath — Healthcare Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="image/img1.png"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">CP</div>
+    <div class="brand-name">Care<span>Path</span></div>
+  </div>
+  <div class="nav-links">
+    <button id="nav-book" class="active">Book</button>
+    <button id="nav-appts">My appointments</button>
+    <button id="nav-tips">Health tips</button>
+    <button id="nav-clinics">Nearby clinics</button>
+  </div>
+  <button class="emergency-btn" id="open-emergency">🚑 Emergency contacts</button>
+</div>
+
+<main>
+
+  <!-- ============ BOOK VIEW ============ -->
+  <div class="view active" id="view-book">
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Lagos · Book ahead, skip the queue</p>
+        <h1>A ticket before<br>you need one.</h1>
+        <p>Pick a doctor, see a real-time slot instead of a waiting room, and walk in with a confirmation code, not a guess about how long today will take.
+</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Find a doctor</h2>
+        <span class="sub" id="doctor-count"></span>
+      </div>
+      <div class="filter-row" id="filter-row"></div>
+      <div class="doctor-grid" id="doctor-grid"></div>
+    </section>
+
+    <section class="section" id="booking-section" style="display:none;">
+      <div class="section-head">
+        <h2>Book your slot</h2>
+        <span class="sub" id="selected-doctor-label"></span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <label>Available times — today</label>
+            <div class="slot-grid" id="slot-grid"></div>
+          </div>
+          <div class="field">
+            <label>Your name</label>
+            <input type="text" id="patient-name" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Phone number (for SMS reminder)</label>
+            <input type="tel" id="patient-phone" placeholder="080…">
+          </div>
+          <div class="field">
+            <label>Reason for visit</label>
+            <textarea id="patient-reason" placeholder="Brief reason, e.g. follow-up consultation" rows="2" style="resize:vertical;"></textarea>
+          </div>
+          <button class="btn-primary" id="confirm-booking" disabled>Confirm appointment</button>
+        </div>
+        <div>
+          <div id="ticket-preview"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ APPOINTMENTS VIEW ============ -->
+  <div class="view" id="view-appts">
+    <section style="padding-top:40px;">
+      <p class="eyebrow">Your schedule</p>
+      <h1 style="font-family:var(--font-display); font-weight:700; font-size:30px; margin:0 0 28px;">Medical reminders</h1>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2>Upcoming appointments</h2>
+        <span class="sub" id="appt-count"></span>
+      </div>
+      <div class="appt-list" id="appt-list"></div>
+    </section>
+  </div>
+
+  <!-- ============ HEALTH TIPS VIEW ============ -->
+  <div class="view" id="view-tips">
+    <section style="padding-top:40px;">
+      <p class="eyebrow">Day to day</p>
+      <h1 style="font-family:var(--font-display); font-weight:700; font-size:30px; margin:0 0 28px;">Health tips</h1>
+    </section>
+    <div class="tips-grid" id="tips-grid"></div>
+  </div>
+
+  <!-- ============ CLINICS VIEW ============ -->
+  <div class="view" id="view-clinics">
+    <section style="padding-top:40px;">
+      <p class="eyebrow">Find care nearby</p>
+      <h1 style="font-family:var(--font-display); font-weight:700; font-size:30px; margin:0 0 16px;">Nearby clinics</h1>
+    </section>
+    <div class="clinic-list" id="clinic-list"></div>
+  </div>
+
+</main>
+
+<footer>CAREPATH · A healthcare booking concept for Lagos </footer>
+
+<!-- Emergency modal -->
+<div class="modal-overlay" id="emergency-modal">
+  <div class="modal">
+    <h3>Emergency contacts</h3>
+    <p>If this is a life-threatening emergency, call one of these numbers immediately.</p>
+    <div id="emergency-list"></div>
+    <button class="modal-close" id="close-emergency">Close</button>
+  </div>
+</div>
+    
+<script src="script.js"></script>
+</body>
+</html>
